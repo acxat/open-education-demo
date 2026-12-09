@@ -1,0 +1,333 @@
+/*
+Theme Name:  Open Education
+Template:    generatepress
+Version:     0.1.0
+Description: Дочерняя тема GeneratePress: главная, ленты карточками, переключатель языков.
+Author:      Kerege Lab
+Text Domain: oe
+Requires PHP: 8.2
+*/
+
+/* Цвета и размеры — черновик до согласования дизайна (ТЗ 6, день 8). */
+:root {
+  --oe-accent: #0a6e91;
+  --oe-accent-dark: #075572;
+  --oe-gold: #f2b705;
+  --oe-text: #1d2327;
+  --oe-muted: #5b6670;
+  --oe-border: #e2e7eb;
+  --oe-soft: #f3f6f8;
+  --oe-radius: 10px;
+  --oe-gap: 24px;
+}
+
+body {
+  color: var(--oe-text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+a {
+  color: var(--oe-accent);
+}
+
+a:hover,
+a:focus {
+  color: var(--oe-accent-dark);
+}
+
+/* ---------- Шапка и переключатель языков ---------- */
+
+.main-title a {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.oe-lang {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.oe-lang__item {
+  padding: 5px 9px;
+  border: 1px solid var(--oe-border);
+  border-radius: 6px;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.main-navigation .oe-lang a.oe-lang__item {
+  color: var(--oe-text);
+}
+
+.oe-lang__item.is-current {
+  border-color: var(--oe-accent);
+  background: var(--oe-accent);
+  color: #fff;
+}
+
+/* ---------- Заголовки страниц и рубрики ---------- */
+
+.oe-page-header {
+  margin-bottom: 28px;
+}
+
+.oe-page-header__title {
+  margin-bottom: 16px;
+}
+
+.oe-rubrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.oe-rubrics__item {
+  padding: 6px 14px;
+  border: 1px solid var(--oe-border);
+  border-radius: 999px;
+  color: var(--oe-text);
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+.oe-rubrics__item:hover {
+  border-color: var(--oe-accent);
+}
+
+.oe-rubrics__item.is-current {
+  border-color: var(--oe-accent);
+  background: var(--oe-accent);
+  color: #fff;
+}
+
+/* ---------- Сетка карточек: 1 / 2 / 3 колонки (375 / 768 / 1280) ---------- */
+
+.oe-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--oe-gap);
+}
+
+@media (min-width: 600px) {
+  .oe-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .oe-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.oe-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--oe-border);
+  border-radius: var(--oe-radius);
+  background: #fff;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.oe-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgb(16 24 32 / 0.08);
+}
+
+.oe-card__media {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--oe-soft);
+}
+
+.oe-card__media.is-empty {
+  background: linear-gradient(135deg, var(--oe-accent) 0%, #0d9488 100%);
+}
+
+/* Превью 4:3 с YouTube (hqdefault) обрезается до 16:9 — заодно уходят чёрные полосы. */
+.oe-card__media img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.oe-card__play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 56px;
+  height: 56px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: rgb(0 0 0 / 0.6);
+  transition: background 0.2s;
+}
+
+.oe-card__play::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 54%;
+  transform: translate(-50%, -50%);
+  border-style: solid;
+  border-width: 10px 0 10px 17px;
+  border-color: transparent transparent transparent #fff;
+}
+
+.oe-card:hover .oe-card__play {
+  background: var(--oe-accent);
+}
+
+.oe-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 18px 20px;
+}
+
+.oe-card__type {
+  align-self: flex-start;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: var(--oe-soft);
+  color: var(--oe-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.oe-card__title {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.oe-card__title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.oe-card__title a:hover {
+  color: var(--oe-accent);
+}
+
+.oe-card__excerpt {
+  margin: 0;
+  color: var(--oe-muted);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+/* ---------- Мета материала ---------- */
+
+.oe-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  color: var(--oe-muted);
+  font-size: 0.85rem;
+}
+
+.entry-header .oe-meta {
+  margin-top: 8px;
+}
+
+.oe-meta__rubric {
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.oe-meta__sep {
+  opacity: 0.5;
+}
+
+/* ---------- Главная ---------- */
+
+.oe-intro {
+  padding: clamp(24px, 5vw, 48px);
+  border-radius: var(--oe-radius);
+  background: var(--oe-soft);
+}
+
+.oe-intro__title {
+  margin-bottom: 12px;
+  font-size: clamp(1.7rem, 4vw, 2.6rem);
+  line-height: 1.15;
+}
+
+.oe-intro__text {
+  max-width: 760px;
+  font-size: 1.1rem;
+}
+
+.oe-intro__text > :last-child {
+  margin-bottom: 0;
+}
+
+.oe-section {
+  margin-top: 48px;
+}
+
+.oe-section__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--oe-text);
+}
+
+.oe-section__title {
+  margin: 0;
+  font-size: 1.6rem;
+}
+
+.oe-section__more {
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.oe-empty {
+  color: var(--oe-muted);
+}
+
+/* ---------- Постраничная навигация ---------- */
+
+.pagination {
+  margin-top: 36px;
+}
+
+.pagination .nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pagination .page-numbers {
+  padding: 6px 12px;
+  border: 1px solid var(--oe-border);
+  border-radius: 6px;
+  text-decoration: none;
+}
+
+.pagination .page-numbers.current {
+  border-color: var(--oe-accent);
+  background: var(--oe-accent);
+  color: #fff;
+}
