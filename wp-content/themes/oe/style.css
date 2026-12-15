@@ -1,22 +1,29 @@
 /*
 Theme Name:  Open Education
 Template:    generatepress
-Version:     0.1.0
+Version:     0.2.0
 Description: Дочерняя тема GeneratePress: главная, ленты карточками, переключатель языков.
 Author:      Kerege Lab
 Text Domain: oe
 Requires PHP: 8.2
 */
 
-/* Цвета и размеры — черновик до согласования дизайна (ТЗ 6, день 8). */
+/*
+ * Цвета UNFPA (из логотипа): оранжевый #F96000, синий #2171EC, белый.
+ * Для текста — затемнённые варианты: на белом фоне они проходят контраст 4.5:1.
+ */
 :root {
-  --oe-accent: #0a6e91;
-  --oe-accent-dark: #075572;
-  --oe-gold: #f2b705;
+  --oe-orange: #f96000;
+  --oe-orange-dark: #c94e00;
+  --oe-blue: #2171ec;
+  --oe-blue-dark: #1a56b8;
+  --oe-navy: #123a7a;
+  --oe-accent: var(--oe-blue-dark);
+  --oe-accent-dark: var(--oe-navy);
   --oe-text: #1d2327;
   --oe-muted: #5b6670;
   --oe-border: #e2e7eb;
-  --oe-soft: #f3f6f8;
+  --oe-soft: #f4f7fb;
   --oe-radius: 10px;
   --oe-gap: 24px;
 }
@@ -37,10 +44,61 @@ a:focus {
 
 /* ---------- Шапка и переключатель языков ---------- */
 
-.main-title a {
-  font-weight: 700;
-  letter-spacing: -0.01em;
+.site-header {
+  border-top: 4px solid var(--oe-orange);
 }
+
+.inside-header {
+  padding-top: 18px;
+  padding-bottom: 18px;
+}
+
+.oe-logos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+}
+
+.oe-logos__main img {
+  display: block;
+  width: auto;
+  height: 64px;
+}
+
+.oe-logos__donors {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  margin: 0;
+  padding: 0 0 0 24px;
+  border-left: 1px solid var(--oe-border);
+  list-style: none;
+}
+
+.oe-logos__donors img {
+  display: block;
+  width: auto;
+  max-width: 180px;
+  height: 52px;
+  object-fit: contain;
+}
+
+@media (max-width: 768px) {
+  .oe-logos__main img {
+    height: 44px;
+  }
+
+  .oe-logos__donors {
+    padding-left: 12px;
+  }
+
+  .oe-logos__donors img {
+    height: 36px;
+  }
+}
+
 
 .oe-lang {
   display: flex;
@@ -59,13 +117,14 @@ a:focus {
   text-decoration: none;
 }
 
-.main-navigation .oe-lang a.oe-lang__item {
-  color: var(--oe-text);
+.main-navigation .oe-lang .oe-lang__item {
+  border-color: rgb(255 255 255 / 0.5);
+  color: #fff;
 }
 
 .oe-lang__item.is-current {
-  border-color: var(--oe-accent);
-  background: var(--oe-accent);
+  border-color: var(--oe-orange);
+  background: var(--oe-orange);
   color: #fff;
 }
 
@@ -99,8 +158,8 @@ a:focus {
 }
 
 .oe-rubrics__item.is-current {
-  border-color: var(--oe-accent);
-  background: var(--oe-accent);
+  border-color: var(--oe-orange-dark);
+  background: var(--oe-orange-dark);
   color: #fff;
 }
 
@@ -148,7 +207,35 @@ a:focus {
 }
 
 .oe-card__media.is-empty {
-  background: linear-gradient(135deg, var(--oe-accent) 0%, #0d9488 100%);
+  background: linear-gradient(135deg, var(--oe-blue) 0%, var(--oe-orange) 100%);
+}
+
+/* Документ без обложки */
+.oe-card__doc {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 18px 18px 0;
+  color: var(--oe-blue-dark);
+}
+
+.oe-card__doc-icon {
+  margin-right: 4px;
+}
+
+.oe-card__format {
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: var(--oe-blue);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.oe-card--doc {
+  border-top: 3px solid var(--oe-orange);
 }
 
 /* Превью 4:3 с YouTube (hqdefault) обрезается до 16:9 — заодно уходят чёрные полосы. */
@@ -185,7 +272,7 @@ a:focus {
 }
 
 .oe-card:hover .oe-card__play {
-  background: var(--oe-accent);
+  background: var(--oe-orange);
 }
 
 .oe-card__body {
@@ -259,6 +346,7 @@ a:focus {
 
 .oe-intro {
   padding: clamp(24px, 5vw, 48px);
+  border-left: 6px solid var(--oe-orange);
   border-radius: var(--oe-radius);
   background: var(--oe-soft);
 }
@@ -290,7 +378,7 @@ a:focus {
   gap: 8px 16px;
   margin-bottom: 20px;
   padding-bottom: 10px;
-  border-bottom: 2px solid var(--oe-text);
+  border-bottom: 3px solid var(--oe-orange);
 }
 
 .oe-section__title {
@@ -330,4 +418,25 @@ a:focus {
   border-color: var(--oe-accent);
   background: var(--oe-accent);
   color: #fff;
+}
+
+/* ---------- Подразделы («О проекте») ---------- */
+
+.oe-subpages {
+  margin-top: 2em;
+}
+
+/* ---------- Подвал ---------- */
+
+.site-info .copyright-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px 20px;
+}
+
+.oe-footer-logo {
+  width: auto;
+  height: 40px;
 }
