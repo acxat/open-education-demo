@@ -1,7 +1,7 @@
 /*
 Theme Name:  Open Education
 Template:    generatepress
-Version:     0.2.0
+Version:     0.3.0
 Description: Дочерняя тема GeneratePress: главная, ленты карточками, переключатель языков.
 Author:      Kerege Lab
 Text Domain: oe
@@ -366,8 +366,171 @@ a:focus {
   margin-bottom: 0;
 }
 
+/* С фото: текст слева, фото справа; на телефоне фото сверху. */
+.oe-intro.has-photo {
+  display: grid;
+  padding: 0;
+  overflow: hidden;
+}
+
+.oe-intro.has-photo .oe-intro__body {
+  align-self: center;
+  padding: clamp(24px, 4vw, 48px);
+}
+
+.oe-intro__photo {
+  order: -1;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: 50% 25%;
+}
+
+@media (min-width: 900px) {
+  .oe-intro.has-photo {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .oe-intro__photo {
+    order: 0;
+    aspect-ratio: 4 / 3;
+  }
+}
+
 .oe-section {
   margin-top: 48px;
+}
+
+/* ---------- Курсы ---------- */
+
+.oe-course {
+  display: grid;
+  overflow: hidden;
+  border: 1px solid var(--oe-border);
+  border-radius: var(--oe-radius);
+  background: #fff;
+}
+
+.oe-course + .oe-course {
+  margin-top: var(--oe-gap);
+}
+
+.oe-course__media {
+  display: block;
+  min-height: 200px;
+  background: linear-gradient(135deg, var(--oe-blue) 0%, var(--oe-orange) 100%);
+}
+
+.oe-course__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: 50% 25%;
+}
+
+.oe-course__body {
+  align-self: center;
+  padding: clamp(20px, 4vw, 40px);
+}
+
+.oe-course__title {
+  margin: 0 0 12px;
+  font-size: clamp(1.3rem, 3vw, 1.8rem);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.oe-course__title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.oe-course__title a:hover {
+  color: var(--oe-accent);
+}
+
+.oe-course__text {
+  margin-bottom: 20px;
+  color: var(--oe-muted);
+}
+
+.oe-course__button {
+  display: inline-block;
+  padding: 12px 22px;
+  border-radius: 6px;
+  background: var(--oe-orange-dark);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.oe-course__button:hover,
+.oe-course__button:focus {
+  background: var(--oe-navy);
+  color: #fff;
+}
+
+@media (min-width: 768px) {
+  .oe-course {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.oe-lessons {
+  margin-top: 2em;
+}
+
+/* Картинка страницы над заголовком: широкая полоса, лица не обрезаются. */
+.page .page-header-image img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: 50% 25%;
+}
+
+@media (min-width: 768px) {
+  .page .page-header-image img {
+    aspect-ratio: 5 / 2;
+  }
+}
+
+/* ---------- Материалы: плитки разделов ---------- */
+
+.oe-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.oe-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 20px;
+  border-top: 3px solid var(--oe-orange);
+  border-radius: var(--oe-radius);
+  background: var(--oe-soft);
+  text-decoration: none;
+}
+
+.oe-tile__title {
+  color: var(--oe-accent);
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.oe-tile__text {
+  color: var(--oe-muted);
+  font-size: 0.95rem;
+}
+
+.oe-tile:hover .oe-tile__title {
+  color: var(--oe-accent-dark);
+  text-decoration: underline;
 }
 
 .oe-section__head {
@@ -420,7 +583,7 @@ a:focus {
   color: #fff;
 }
 
-/* ---------- Подразделы («О проекте») ---------- */
+/* ---------- Подразделы («О нас», «Курсы») ---------- */
 
 .oe-subpages {
   margin-top: 2em;
